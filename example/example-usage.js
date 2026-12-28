@@ -2,9 +2,10 @@
 
 const filedel = require('filedel')
 
-// Generate a file.
+// Delete temporary files, including read-only files.
 filedel('/src/*.tmp', {
   force: true
-}).then(() => {
-  /* ... */
+}).catch((err) => {
+  console.error(err.message)
+  process.exitCode = 1
 })

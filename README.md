@@ -70,11 +70,12 @@ Usage
 
 const filedel = require('filedel')
 
-// Generate a file.
+// Delete temporary files, including read-only files.
 filedel('/src/*.tmp', {
   force: true
-}).then(() => {
-  /* ... */
+}).catch((err) => {
+  console.error(err.message)
+  process.exitCode = 1
 })
 
 ```
@@ -91,6 +92,12 @@ Options
 | Name | Default | Description |
 | --- | --- | --- |
 | `force` | false | Unlink even if readonly. |
+| `dir` | false | Allow recursive removal of matched directories and their contents. |
+
+If a pattern matches a directory, `force: true` alone still rejects the promise.
+An empty `.catch()` handler hides this error. To remove a directory and everything
+inside it, use `await filedel('./build-output', { dir: true })` in an async function.
+
 
 <!-- Section from "doc/guides/03.Options.md.hbs" End -->
 

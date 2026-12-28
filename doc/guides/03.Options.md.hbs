@@ -4,3 +4,8 @@ Options
 | Name | Default | Description |
 | --- | --- | --- |
 | `force` | false | Unlink even if readonly. |
+| `dir` | false | Allow recursive removal of matched directories and their contents. |
+
+If a pattern matches a directory, `force: true` alone still rejects the promise.
+An empty `.catch()` handler hides this error. To remove a directory and everything
+inside it, use `await filedel('./build-output', { dir: true })` in an async function.
