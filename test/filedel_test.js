@@ -39,14 +39,15 @@ describe('filedel', () => {
     await filedel.recursive(dirname)
   })
 
-  it('Try to delete dir.', async () => {
+  it('Requires dir even when force is set.', async () => {
     let dirname = path.resolve(tmpDir, 'work_dir_to_unlink')
     mkdirp.sync(dirname)
-    try {
-      await filedel(dirname)
-    } catch (err) {
-      assert.ok(!!err)
-    }
+    const error = await filedel(dirname, { force: true }).catch(err => err)
+    assert.ok(error instanceof Error)
+    assert.ok(error.message.includes('dir: true'))
+    assert.ok(fs.existsSync(dirname))
+    await filedel(dirname, { dir: true })
+    assert.ok(!fs.existsSync(dirname))
   })
 })
 
